@@ -1,0 +1,5 @@
+# NVIDIA's custom `cuda-oxide` rustup toolchain (for NVPTX kernel compilation only;
+# standard `cargo build --release --features gpu` embeds the pre-built fatbin and uses regular Rust 1.89+).
+[toolchain]
+channel = "1.99.1"
+components = ["rust-src", "rustc-dev", "llvm-tools"]

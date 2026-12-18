@@ -1,0 +1,203 @@
+# Pushing a tag vX.Y.Z makes a release: every test (ci.yml), eight builds, each one run on its own kind of machine, the
+# installer tried with them, then the publication with checksums, a list of components and signed proofs of where the
+# files were built. Started by hand, it does everything except the publication.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: 1.94.0
+
+jobs:
+  tests:
+    name: Tests
+    # (a workflow of this repository is read at the commit being released)
+    uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository]
+
+  prepare:
+    name: Version and licences
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag, Cargo.toml and the change log agree
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME, Cargo.toml says $version" >&2
+            exit 1
+          fi
+          grep -q "^## $version" CHANGELOG.md || { echo "CHANGELOG.md says nothing of $version" >&2; exit 1; }
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-about@0.9.3
+      - name: Licences of the Rust crates inside the builds
+        run: cargo about generate about.hbs --all-features -o THIRD_PARTY_LICENSES.html
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: licences
+          path: THIRD_PARTY_LICENSES.html
+          if-no-files-found: error
+
+  build:
+    name: ${{ matrix.target }}
+    needs: prepare
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # static: Rust's own C library (musl), works on any Linux
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-24.04, kind: static }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, kind: static }
+          # against glibc 2.28 (2018) or later
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-24.04, kind: glibc }
+          - { target: aarch64-unknown-linux-gnu, os: ubuntu-24.04-arm, kind: glibc }
+          # the same with the GPU code; libcuda is looked for when the program starts
+          - { target: x86_64-unknown-linux-gnu-gpu, os: ubuntu-24.04, kind: gpu, conda: linux-64, cuda: x86_64-linux }
+          - { target: aarch64-unknown-linux-gnu-gpu, os: ubuntu-24.04-arm, kind: gpu, conda: linux-aarch64, cuda: sbsa-linux }
+          - { target: aarch64-apple-darwin, os: macos-15, kind: macos }
+          - { target: x86_64-apple-darwin, os: macos-15-intel, kind: macos }
+    env:
+      TARGET: ${{ matrix.target }}
+      KIND: ${{ matrix.kind }}
+      CC_aarch64_unknown_linux_musl: musl-gcc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target "${TARGET%-gpu}"
+          rustup default "$RUST_VERSION"
+      - name: C compiler for musl
+        if: matrix.kind == 'static'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
+      - name: Zig, to link against an old glibc
+        if: matrix.kind == 'glibc' || matrix.kind == 'gpu'
+        uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: 0.15.1
+          use-cache: false
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        if: matrix.kind == 'glibc' || matrix.kind == 'gpu'
+        with:
+          tool: cargo-zigbuild@0.25.0
+      - name: CUDA 13 headers
+        if: matrix.kind == 'gpu'
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: cuda13
+          cache-environment: false
+          create-args: >-
+            -c nvidia -c conda-forge
+            cuda-driver-dev=13.2* cuda-cudart-dev=13.2* cuda-crt-dev_${{ matrix.conda }}=13.2* libcurand-dev=10.* libclang=23.*
+
+      - name: Build
+        env:
+          CUDA_TOOLKIT_TARGET_DIR: ${{ matrix.cuda }}
+        run: |
+          case $KIND in
+            static | macos) cargo build --release --locked --target "$TARGET" ;;
+            glibc) cargo zigbuild --release --locked --target "$TARGET.2.28" ;;
+            gpu)
+              export CUDA_HOME="$MAMBA_ROOT_PREFIX/envs/cuda13" LIBCLANG_PATH="$MAMBA_ROOT_PREFIX/envs/cuda13/lib"
+              cargo zigbuild --release --locked --target "${TARGET%-gpu}.2.28" --features gpu
+              ;;
+          esac
+      - name: Run it
+        run: scripts/smoke_test.sh "target/${TARGET%-gpu}/release/icarus"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: licences
+      - name: Pack it
+        run: |
+          test -s THIRD_PARTY_LICENSES.html
+          scripts/package.sh "target/${TARGET%-gpu}/release/icarus" "$TARGET" dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-${{ matrix.target }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  installer:
+    name: Installer (${{ matrix.platform }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: Linux x86_64, os: ubuntu-24.04 }
+          - { platform: Linux ARM64, os: ubuntu-24.04-arm }
+          - { platform: macOS Apple Silicon, os: macos-15, where: --here }
+          - { platform: macOS Intel, os: macos-15-intel, where: --here }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: build-*
+          merge-multiple: true
+          path: release
+      - name: Install and align
+        env:
+          WHERE: ${{ matrix.where }}
+        run: |
+          (cd release && shasum -a 256 ./*.tar.gz | sed 's|\./||' > SHA256SUMS)
+          scripts/test_install.sh release ${WHERE:+"$WHERE"}
+
+  publish:
+    name: Publish
+    needs: [tests, build, installer]
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # the release
+      id-token: write # the signature of the proofs
+      attestations: write # the proofs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: build-*
+          merge-multiple: true
+          path: release
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: syft@1.57.2
+      - name: Installer, list of components, checksums
+        run: |
+          cp install.sh release/
+          syft scan file:Cargo.lock --source-name icarus2 --source-version "${GITHUB_REF_NAME#v}" \
+            -o spdx-json=release/icarus2.spdx.json
+          cd release && sha256sum ./* | sed 's|\./||' > ../SHA256SUMS && mv ../SHA256SUMS .
+          cat SHA256SUMS
+      - name: Signed proof of where the files were built
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: release/SHA256SUMS
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v v="$version" '/^## /{ on = ($2 == v); next } on' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --title "ICARUS2 $version" \
+            --notes-file notes.md release/*

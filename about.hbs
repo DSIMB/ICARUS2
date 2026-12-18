@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Licences of the Rust crates in ICARUS2</title>
+<style>body{max-width:50rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 system-ui,sans-serif}pre{white-space:pre-wrap;font-size:13px}</style>
+</head>
+<body>
+<h1>Licences of the Rust crates in ICARUS2</h1>
+<p>ICARUS2 itself is under the GNU General Public License v3.0 or later (LICENSE). These are the crates linked into it.</p>
+{{#each licenses}}
+<h2 id="{{id}}-{{@index}}">{{name}}</h2>
+<ul>
+{{#each used_by}}
+<li><a href="{{#if crate.repository}}{{crate.repository}}{{else}}https://crates.io/crates/{{crate.name}}{{/if}}">{{crate.name}} {{crate.version}}</a></li>
+{{/each}}
+</ul>
+<pre>{{text}}</pre>
+{{/each}}
+</body>
+</html>

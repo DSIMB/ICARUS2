@@ -1,0 +1,191 @@
+# Checks every change on the platforms ICARUS2 is released for, and every release before it is published (release.yml).
+# Runs once a week too, because new security advisories and new system images appear without any change here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # (called by release.yml, the name is that of the release: the two never cancel each other)
+  group: ${{ github.workflow }}-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: 1.94.0 # the compiler of the releases (release.yml)
+
+jobs:
+  lint:
+    name: Format, lints, workflows
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt,clippy
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo clippy --locked --all-targets --features prof -- -D warnings
+      - name: Shell scripts
+        run: shellcheck install.sh scripts/*.sh
+      - name: Workflows (syntax)
+        uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # 1.7.12
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: zizmor@1.33.1
+      - name: Workflows (security)
+        run: zizmor --offline .github
+
+  test:
+    name: Tests (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: Linux x86_64, os: ubuntu-24.04 }
+          - { platform: Linux ARM64, os: ubuntu-24.04-arm }
+          - { platform: macOS Apple Silicon, os: macos-15 }
+          - { platform: macOS Intel, os: macos-15-intel }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Unit tests, with debug assertions
+        run: cargo test --locked --lib
+      - name: All tests, optimised
+        run: cargo test --locked --profile testfast
+
+  oldest-rust:
+    name: Oldest supported Rust
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The version Cargo.toml promises
+        run: |
+          oldest=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
+          rustup toolchain install "$oldest" --profile minimal
+          rustup default "$oldest"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo check --locked --all-targets
+
+  gpu:
+    name: GPU build
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy
+          rustup default "$RUST_VERSION"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: CUDA 13 headers
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: cuda13
+          create-args: >-
+            -c nvidia -c conda-forge
+            cuda-driver-dev=13.2* cuda-cudart-dev=13.2* cuda-crt-dev_linux-64=13.2* libcurand-dev=10.* libclang=23.*
+      - name: Lints and unit tests
+        env:
+          CUDA_TOOLKIT_TARGET_DIR: x86_64-linux
+        run: |
+          export CUDA_HOME="$CONDA_PREFIX" LIBCLANG_PATH="$CONDA_PREFIX/lib"
+          cargo clippy --locked --all-targets --features gpu -- -D warnings
+          cargo test --locked --features gpu --lib
+      - name: Without a GPU, a search says so and runs on the processor
+        env:
+          CUDA_TOOLKIT_TARGET_DIR: x86_64-linux
+        run: |
+          export CUDA_HOME="$CONDA_PREFIX" LIBCLANG_PATH="$CONDA_PREFIX/lib"
+          cargo test --locked --features gpu --profile testfast --test cli -- \
+            --exact a_search_says_when_the_gpu_asked_for_is_not_used | tee gpu.log
+          grep -q '1 passed' gpu.log
+          ICARUS_GPU=1 scripts/smoke_test.sh target/testfast/icarus
+
+  dependencies:
+    name: Licences and advisories
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-deny@0.22.3
+      - run: cargo deny --locked check
+
+  installer:
+    name: Installer (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: Linux x86_64, os: ubuntu-24.04, arch: x86_64 }
+          - { platform: Linux ARM64, os: ubuntu-24.04-arm, arch: aarch64 }
+    env:
+      ARCH: ${{ matrix.arch }}
+      CC_aarch64_unknown_linux_musl: musl-gcc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --target "$ARCH-unknown-linux-musl"
+          rustup default "$RUST_VERSION"
+          sudo apt-get update -qq && sudo apt-get install -y -qq musl-tools
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+        with:
+          version: 0.15.1
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-zigbuild@0.25.0
+      - name: Builds, quick to make, packed as a release
+        run: |
+          cargo zigbuild --locked --profile testfast --target "$ARCH-unknown-linux-gnu.2.28"
+          cargo build --locked --profile testfast --target "$ARCH-unknown-linux-musl"
+          for target in "$ARCH-unknown-linux-gnu" "$ARCH-unknown-linux-musl"; do
+            scripts/smoke_test.sh "target/$target/testfast/icarus"
+            scripts/package.sh "target/$target/testfast/icarus" "$target" release
+          done
+          cd release && sha256sum ./*.tar.gz | sed 's|\./||' > SHA256SUMS
+      - name: In Linux distributions
+        run: scripts/test_install.sh release
+
+  # The one check to require before merging
+  ci:
+    name: CI
+    if: always()
+    needs: [lint, test, oldest-rust, gpu, dependencies, installer]
+    runs-on: ubuntu-24.04
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

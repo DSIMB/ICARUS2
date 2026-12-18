@@ -1,0 +1,31 @@
+# `cargo deny check` (https://embarkstudios.github.io/cargo-deny/): known vulnerabilities, licences and origins of
+# the crates ICARUS2 is built from. CI runs it on every change and once a week.
+
+[graph]
+all-features = true
+
+[advisories]
+ignore = [
+    { id = "RUSTSEC-2025-0141", reason = "bincode 1.3.3 is finished rather than broken (its authors' words); the database format rests on it" },
+]
+
+[licenses]
+# every one of them can be combined with GPL-3.0-or-later
+allow = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "GPL-3.0-or-later",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
