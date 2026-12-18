@@ -30,7 +30,7 @@ ctrlc = { version = "3", features = ["termination"] }
 # Optional (`--features gpu`): NVIDIA cuda-oxide host crates, vendored under Apache-2.0
 cuda-core = { path = "vendor/cuda-oxide/cuda-core", optional = true }
 flate2 = "1"
-indicatif = "0.17"
+indicatif = "0.18"
 libc = "0.2"
 rayon = "1"
 serde = { version = "1", features = ["derive"] }
