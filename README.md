@@ -3,6 +3,8 @@
 [![CI](https://github.com/DSIMB/ICARUS2/actions/workflows/ci.yml/badge.svg)](https://github.com/DSIMB/ICARUS2/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/DSIMB/ICARUS2)](https://github.com/DSIMB/ICARUS2/releases/latest)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1501891421.svg)](https://doi.org/10.5281/zenodo.25542764)
+
 
 ICARUS2 compares protein structures that bend, swap their domains, or start at another place in the same fold. It cuts one protein into compact pieces, lets each piece move on its own, and keeps a cut only when it improves the fit more than chance would. The same program aligns two structures, searches a database, aligns a whole family and compares protein complexes.
 
