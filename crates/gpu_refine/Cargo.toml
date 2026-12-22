@@ -1,0 +1,25 @@
+[package]
+name = "gpu_refine"
+version = "0.1.0"
+edition = "2024"
+description = "CUDA SIMT warp kernels (NVIDIA cuda-oxide) for ICARUS2 placement refinement and seed grid scoring"
+license = "GPL-3.0-or-later"
+
+[workspace]
+
+# NOTE: Building device PTX/fatbin from source requires NVIDIA's `cargo-oxide` compiler driver
+# and a local clone of https://github.com/NVlabs/cuda-oxide (commit 023f2ac3).
+# Pre-compiled fatbins for sm_75..sm_120 + PTX are already checked into `../../src/gpu_refine.fatbin`,
+# so standard `cargo build --release --features gpu` at the repository root does NOT compile this crate.
+# See `../../scripts/build_kernels.sh` to regenerate `gpu_refine.ptx` and `gpu_refine.fatbin`.
+[dependencies]
+cuda-device = { git = "https://github.com/NVlabs/cuda-oxide", rev = "023f2ac3b842ff9b7e8aca501998899bcd81efca" }
+cuda-host = { git = "https://github.com/NVlabs/cuda-oxide", rev = "023f2ac3b842ff9b7e8aca501998899bcd81efca" }
+cuda-core = { path = "../../vendor/cuda-oxide/cuda-core" }
+
+[features]
+# Optional per-phase GPU cycle counters (`ICARUS_GPU_PROF=1` on the host side)
+prof = []
+
+[profile.release]
+opt-level = 3

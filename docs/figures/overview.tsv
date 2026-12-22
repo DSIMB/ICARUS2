@@ -1,0 +1,161 @@
+command	test	set	measure	program	value
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	ICARUS2	91.32
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	TM-align -cp	89.96
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	KPAX flexible	90.91
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	FATCAT flexible	91.01
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	KPAX	90.18
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	TM-align	90.16
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	LoL-align	90.47
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	Foldseek	90.0
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	US-align	90.2
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	DALI	87.8
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	Reseek	86.5
+align	Ordinary relatives	HOMSTRAD, 135 pairs	reference residue pairs found (%)	FATCAT	89.6
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	ICARUS2	85.25
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	ICARUS2	93.78
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	ICARUS2	79.62
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	ICARUS2	80.1
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	ICARUS2	74.4
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	LoL-align	40.17
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	LoL-align	79.69
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	LoL-align	52.51
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	LoL-align	51.2
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	LoL-align	36.24
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	Foldseek	45.3
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	Foldseek	80.31
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	Foldseek	58.19
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	Foldseek	54.69
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	Foldseek	40.86
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	Reseek	39.65
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	Reseek	70.81
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	Reseek	42.79
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	Reseek	21.28
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	Reseek	14.0
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	DALI	49.53
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	DALI	76.08
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	DALI	51.69
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	DALI	53.07
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	DALI	27.53
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	TM-align	49.15
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	TM-align	79.62
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	TM-align	54.75
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	TM-align	55.68
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	TM-align	43.12
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	TM-align -cp	64.95
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	TM-align -cp	79.62
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	TM-align -cp	84.41
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	TM-align -cp	66.5
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	TM-align -cp	63.45
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	US-align	49.15
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	US-align	79.62
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	US-align	54.75
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	US-align	55.68
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	US-align	43.12
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	US-align -mm 7	49.09
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	US-align -mm 7	82.96
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	US-align -mm 7	54.07
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	US-align -mm 7	63.07
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	US-align -mm 7	40.52
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	KPAX	48.83
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	KPAX	78.91
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	KPAX	57.49
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	KPAX	59.75
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	KPAX	50.08
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	KPAX flexible	51.13
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	KPAX flexible	93.67
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	KPAX flexible	59.64
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	KPAX flexible	69.95
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	KPAX flexible	48.24
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	FATCAT	49.48
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	FATCAT	75.11
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	FATCAT	50.95
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	FATCAT	33.6
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	FATCAT	44.25
+align	Swapped domains	BAliBASE 8, 400 pairs	reference residue pairs found (%)	FATCAT flexible	50.44
+align	Two states of one protein	39 proteins	reference residue pairs found (%)	FATCAT flexible	91.3
+align	Circular permutations	CP-seq, 320 pairs	reference residue pairs found (%)	FATCAT flexible	52.77
+align	All of these at once	RIPC, 23 pairs	reference residue pairs found (%)	FATCAT flexible	56.54
+align	Other orders	MALIDUP-ns, 241 pairs	reference residue pairs found (%)	FATCAT flexible	43.96
+search	Folds never seen before	5,544 PDB domains	relatives ranked before the first error (%)	ICARUS2	84.51
+search	Folds never seen before	5,544 PDB domains	relatives ranked before the first error (%)	ICARUS2 --exhaustive	84.36
+search	Folds never seen before	5,544 PDB domains	relatives ranked before the first error (%)	LoL-align	84.33
+search	Folds never seen before	5,544 PDB domains	relatives ranked before the first error (%)	Reseek	73.24
+search	Folds never seen before	5,544 PDB domains	relatives ranked before the first error (%)	Foldseek	72.77
+search	AlphaFold domains	8,000 models	relatives ranked before the first error (%)	ICARUS2	79.56
+search	AlphaFold domains	8,000 models	relatives ranked before the first error (%)	ICARUS2 --exhaustive	79.66
+search	AlphaFold domains	8,000 models	relatives ranked before the first error (%)	LoL-align	77.6
+search	AlphaFold domains	8,000 models	relatives ranked before the first error (%)	Reseek	71.12
+search	AlphaFold domains	8,000 models	relatives ranked before the first error (%)	Foldseek	70.67
+search	AlphaFold proteins	2,000 models	relatives ranked before the first error (%)	ICARUS2	82.15
+search	AlphaFold proteins	2,000 models	relatives ranked before the first error (%)	ICARUS2 --exhaustive	81.88
+search	AlphaFold proteins	2,000 models	relatives ranked before the first error (%)	LoL-align	82.67
+search	AlphaFold proteins	2,000 models	relatives ranked before the first error (%)	Reseek	77.62
+search	AlphaFold proteins	2,000 models	relatives ranked before the first error (%)	Foldseek	76.85
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	ICARUS2	75.92
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	ICARUS2 --exhaustive	75.48
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	LoL-align	74.32
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	TM-align	71.2
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	DALI	68.35
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	KPAX	63.12
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	Reseek	55.44
+search	Superfamilies	SCOPe, 11,211 domains	relatives ranked before the first error (%)	Foldseek	51.62
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	ICARUS2	34.18
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	ICARUS2 --exhaustive	33.28
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	LoL-align	31.72
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	TM-align	30.1
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	DALI	25.47
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	KPAX	20.05
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	Reseek	14.55
+search	Folds	SCOPe, 11,211 domains	relatives ranked before the first error (%)	Foldseek	10.96
+search	All of Swiss-Prot	546,223 models	relatives ranked before the first error (%)	ICARUS2	72.11
+search	All of Swiss-Prot	546,223 models	relatives ranked before the first error (%)	ICARUS2 --exhaustive	75.48
+search	All of Swiss-Prot	546,223 models	relatives ranked before the first error (%)	LoL-align	63.71
+search	All of Swiss-Prot	546,223 models	relatives ranked before the first error (%)	Foldseek	58.75
+search	All of Swiss-Prot	546,223 models	relatives ranked before the first error (%)	Reseek	52.52
+msa	Families of relatives	HOMSTRAD, 576 families	reference residue pairs in the same column (%)	ICARUS2	92.96
+msa	Families of relatives	HOMSTRAD, 576 families	reference residue pairs in the same column (%)	FoldMason	89.89
+msa	Families of relatives	HOMSTRAD, 576 families	reference residue pairs in the same column (%)	FoldMason refined	90.01
+msa	Families of relatives	HOMSTRAD, 576 families	reference residue pairs in the same column (%)	US-align -mm 4	89.14
+msa	Families of relatives	HOMSTRAD, 576 families	reference residue pairs in the same column (%)	mTM-align	88.51
+msa	Duplicated domains	MALIDUP, 114 families	reference residue pairs in the same column (%)	ICARUS2	90.21
+msa	Duplicated domains	MALIDUP, 114 families	reference residue pairs in the same column (%)	FoldMason	79.16
+msa	Duplicated domains	MALIDUP, 114 families	reference residue pairs in the same column (%)	FoldMason refined	79.32
+msa	Duplicated domains	MALIDUP, 114 families	reference residue pairs in the same column (%)	US-align -mm 4	84.24
+msa	Duplicated domains	MALIDUP, 114 families	reference residue pairs in the same column (%)	mTM-align	84.15
+msa	Same fold, no known kinship	MALISAM, 63 families	reference residue pairs in the same column (%)	ICARUS2	72.94
+msa	Same fold, no known kinship	MALISAM, 63 families	reference residue pairs in the same column (%)	FoldMason	55.17
+msa	Same fold, no known kinship	MALISAM, 63 families	reference residue pairs in the same column (%)	FoldMason refined	53.81
+msa	Same fold, no known kinship	MALISAM, 63 families	reference residue pairs in the same column (%)	US-align -mm 4	61.82
+msa	Same fold, no known kinship	MALISAM, 63 families	reference residue pairs in the same column (%)	mTM-align	61.19
+msa	Difficult cases	SISYPHUS, 106 families	reference residue pairs in the same column (%)	ICARUS2	82.73
+msa	Difficult cases	SISYPHUS, 106 families	reference residue pairs in the same column (%)	FoldMason	70.35
+msa	Difficult cases	SISYPHUS, 106 families	reference residue pairs in the same column (%)	FoldMason refined	69.19
+msa	Difficult cases	SISYPHUS, 106 families	reference residue pairs in the same column (%)	US-align -mm 4	76.44
+msa	Difficult cases	SISYPHUS, 106 families	reference residue pairs in the same column (%)	mTM-align	78.71
+msa	Permuted members (*)	HOMSTRAD-cp, 135 sets	reference residue pairs in the same column (%)	ICARUS2 --method star	83.31
+msa	Permuted members (*)	HOMSTRAD-cp, 135 sets	reference residue pairs in the same column (%)	US-align -mm 4	30.03
+msa	Permuted members (*)	HOMSTRAD-cp, 135 sets	reference residue pairs in the same column (%)	mTM-align	28.81
+msa	Permuted members (*)	HOMSTRAD-cp, 135 sets	reference residue pairs in the same column (%)	FoldMason	14.88
+msa	Permuted members (*)	HOMSTRAD-cp, 135 sets	reference residue pairs in the same column (%)	FoldMason refined	15.08
+msa	Swapped domains (*)	BAliBASE 8, 5 families	reference residue pairs in the same column (%)	ICARUS2 --method star	84.6
+msa	Swapped domains (*)	BAliBASE 8, 5 families	reference residue pairs in the same column (%)	US-align -mm 4	51.29
+msa	Swapped domains (*)	BAliBASE 8, 5 families	reference residue pairs in the same column (%)	mTM-align	49.18
+msa	Swapped domains (*)	BAliBASE 8, 5 families	reference residue pairs in the same column (%)	FoldMason	34.24
+msa	Swapped domains (*)	BAliBASE 8, 5 families	reference residue pairs in the same column (%)	FoldMason refined	34.71
+multimer	Similar complexes	765 pairs	pairs aligned at TM-score 0.65 or more (%)	ICARUS2	98.2
+multimer	Similar complexes	765 pairs	pairs aligned at TM-score 0.65 or more (%)	US-align	98.2
+multimer	Similar complexes	765 pairs	pairs aligned at TM-score 0.65 or more (%)	Foldseek-Multimer (TM)	97.8
+multimer	Similar complexes	765 pairs	pairs aligned at TM-score 0.65 or more (%)	Foldseek-Multimer	96.9
+multimer	Different subunits	216 pairs	pairs aligned at TM-score 0.65 or more (%)	ICARUS2	88.4
+multimer	Different subunits	216 pairs	pairs aligned at TM-score 0.65 or more (%)	US-align	88.4
+multimer	Different subunits	216 pairs	pairs aligned at TM-score 0.65 or more (%)	Foldseek-Multimer (TM)	85.6
+multimer	Different subunits	216 pairs	pairs aligned at TM-score 0.65 or more (%)	Foldseek-Multimer	84.7
+multimer	Search among complexes	238,965 assemblies	related complexes found (%)	ICARUS2	99.8
+multimer	Search among complexes	238,965 assemblies	related complexes found (%)	Foldseek-Multimer, clustered database	98.9
+multimer	Search among complexes	238,965 assemblies	related complexes found (%)	Foldseek-Multimer (TM), clustered database	99.1
+multimer	Search among complexes	238,965 assemblies	related complexes found (%)	Foldseek-Multimer	61.6
+multimer	Search among complexes	238,965 assemblies	related complexes found (%)	Foldseek-Multimer (TM)	61.8
+multimer	Subunits that move	29 complexes, two states	mean TM-score (x 100)	ICARUS2	95.96
+multimer	Subunits that move	29 complexes, two states	mean TM-score (x 100)	US-align	85.12
+multimer	Subunits that move	29 complexes, two states	mean TM-score (x 100)	Foldseek-Multimer	80.54
+multimer	Subunits that move	29 complexes, two states	mean TM-score (x 100)	Foldseek-Multimer (TM)	80.88

@@ -1,0 +1,71 @@
+[package]
+name = "icarus"
+version = "2.21.0"
+edition = "2021"
+rust-version = "1.89"
+publish = false
+description = "ICARUS2: universal proteome-scale protein structure alignment (pairs, database search, families and complexes)"
+license = "GPL-3.0-or-later"
+homepage = "https://dsimb.inserm.fr/ICARUS2"
+repository = "https://github.com/DSIMB/ICARUS2"
+documentation = "https://github.com/DSIMB/ICARUS2/wiki"
+readme = "README.md"
+keywords = ["bioinformatics", "structural-biology", "protein-structure", "alignment", "proteomics"]
+categories = ["science", "command-line-utilities"]
+
+[workspace]
+exclude = [
+    "crates/gpu_refine",
+    "vendor/cuda-oxide/cuda-core",
+    "vendor/cuda-oxide/cuda-bindings",
+    "vendor/cuda-oxide/cuda-core-derive",
+]
+
+[dependencies]
+anyhow = "1"
+bincode = "1.3.3"
+clap = { version = "4", features = ["derive", "env"] }
+console = "0.15"
+ctrlc = { version = "3", features = ["termination"] }
+# Optional (`--features gpu`): NVIDIA cuda-oxide host crates, vendored under Apache-2.0
+cuda-core = { path = "vendor/cuda-oxide/cuda-core", optional = true }
+flate2 = "1"
+indicatif = "0.17"
+libc = "0.2"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tar = { version = "0.4.46", default-features = false }
+ureq = { version = "3", features = ["json"] }
+
+# The static Linux builds only (`src/main.rs`)
+[target.'cfg(target_env = "musl")'.dependencies]
+mimalloc = { version = "0.1", default-features = false }
+
+[features]
+# GPU acceleration for candidate placement refinement and seed grid scoring (`ICARUS_GPU=1` or `check`).
+# Requires CUDA 13.0+ headers and libclang at build time; dynamically loads libcuda at runtime (driver >= 580).
+gpu = ["dep:cuda-core"]
+# Stage timers and optional Linux x86_64 sampling profiler (`ICARUS_PROF=<file>`).
+prof = []
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.profiling]
+inherits = "release"
+debug = true
+
+# Fast-building optimised profile for running the test suite (`cargo test --profile testfast`)
+[profile.testfast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true

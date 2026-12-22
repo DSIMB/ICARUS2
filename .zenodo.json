@@ -1,0 +1,58 @@
+{
+  "title": "ICARUS2: universal proteome-scale flexible protein structure alignment, search, clustering and complex comparison",
+  "version": "2.21.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-19",
+  "access_right": "open",
+  "license": "GPL-3.0-or-later",
+  "description": "ICARUS2 compares protein structures that bend, swap domains, or carry circular permutations across pairwise alignment, proteome-scale database search, family clustering, multiple structural alignment, and multimeric complex comparison.",
+  "creators": [
+    {
+      "name": "Cretin, Gabriel",
+      "orcid": "0000-0002-3522-7083",
+      "affiliation": "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+    },
+    {
+      "name": "Mohseni Behbahani, Yasser",
+      "orcid": "0000-0003-0254-6595",
+      "affiliation": "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+    },
+    {
+      "name": "Galochkina, Tatiana",
+      "orcid": "0000-0002-3608-5208",
+      "affiliation": "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+    },
+    {
+      "name": "Gelly, Jean-Christophe",
+      "orcid": "0000-0001-5138-361X",
+      "affiliation": "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+    }
+  ],
+  "keywords": [
+    "protein structure alignment",
+    "flexible structural alignment",
+    "circular permutation",
+    "remote homology search",
+    "multiple structural alignment",
+    "protein complexes",
+    "structural bioinformatics",
+    "Rust"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DSIMB/ICARUS2",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://www.dsimb.inserm.fr/ICARUS2",
+      "relation": "isCompiledBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1093/bioinformatics/btad459",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication-article"
+    }
+  ]
+}

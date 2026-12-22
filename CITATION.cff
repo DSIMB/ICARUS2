@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+title: ICARUS2
+message: If you use ICARUS2, please cite the software and the article below.
+type: software
+version: 2.21.0
+date-released: "2026-12-22"
+license: GPL-3.0-or-later
+url: https://www.dsimb.inserm.fr/ICARUS2
+repository-code: https://github.com/DSIMB/ICARUS2
+authors:
+  - given-names: Gabriel
+    family-names: Cretin
+    orcid: https://orcid.org/0000-0002-3522-7083
+    affiliation: "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+  - given-names: Yasser
+    family-names: Mohseni Behbahani
+    orcid: https://orcid.org/0000-0003-0254-6595
+    affiliation: "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+  - given-names: Tatiana
+    family-names: Galochkina
+    orcid: https://orcid.org/0000-0002-3608-5208
+    affiliation: "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+  - given-names: Jean-Christophe
+    family-names: Gelly
+    orcid: https://orcid.org/0000-0001-5138-361X
+    affiliation: "Université Paris Cité and Université de la Réunion, INSERM, EFS, BIGR U1134, DSIMB Bioinformatics Team, F-75015 Paris, France"
+preferred-citation:
+  type: article
+  title: "ICARUS: flexible protein structural alignment based on Protein Units"
+  authors:
+    - given-names: Gabriel
+      family-names: Cretin
+      orcid: https://orcid.org/0000-0002-3522-7083
+    - given-names: Charlotte
+      family-names: Périn
+    - given-names: Nicolas
+      family-names: Zimmermann
+    - given-names: Tatiana
+      family-names: Galochkina
+      orcid: https://orcid.org/0000-0002-3608-5208
+    - given-names: Jean-Christophe
+      family-names: Gelly
+      orcid: https://orcid.org/0000-0001-5138-361X
+  journal: Bioinformatics
+  volume: 39
+  issue: 8
+  start: btad459
+  year: 2023
+  doi: 10.1093/bioinformatics/btad459

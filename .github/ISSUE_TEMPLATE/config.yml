@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions answered in the wiki
+    url: https://github.com/DSIMB/ICARUS2/wiki/FAQ
+    about: Which score to read, which search level to use, memory, GPUs, predicted structures
+  - name: Use ICARUS2 in the browser
+    url: https://www.dsimb.inserm.fr/ICARUS2
+    about: The web server, with nothing to install
