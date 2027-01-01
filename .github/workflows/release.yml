@@ -40,7 +40,7 @@ jobs:
             exit 1
           fi
           grep -q "^## $version" CHANGELOG.md || { echo "CHANGELOG.md says nothing of $version" >&2; exit 1; }
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
         with:
           tool: cargo-about@0.9.3
       - name: Licences of the Rust crates inside the builds
@@ -92,7 +92,7 @@ jobs:
         with:
           version: 0.15.1
           use-cache: false
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
         if: matrix.kind == 'glibc' || matrix.kind == 'gpu'
         with:
           tool: cargo-zigbuild@0.25.0
@@ -179,7 +179,7 @@ jobs:
           pattern: build-*
           merge-multiple: true
           path: release
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+      - uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
         with:
           tool: syft@1.57.2
       - name: Installer, list of components, checksums
